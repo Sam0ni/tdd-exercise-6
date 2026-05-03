@@ -10,8 +10,8 @@ describe("RLE Parser", () => {
 
   test("Parse from RLE returns correct live cells", () => {
     let blockPat = `x = 2, y = 2
-    2o$2o!`
-    let parsed = parser.parseFromRLE(blockPat)
+2o$2o!`
+    let parsed = parser.parseFromRLE2(blockPat)
     let expectedOutput = [(0,0),(0,1),(1,0),(1,1)]
     expect(parsed).to.deep.equal(expectedOutput);
   });

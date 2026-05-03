@@ -6,10 +6,6 @@ function isCharNumber(c) {
 export class RLEParser{
 
     parseFromRLE(RLE) {
-        return RLE
-    }
-
-    parseFromRLE2(RLE) {
         let aliveCells = [];
         let lines = RLE.split("\n")
         lines = lines[lines.length-1].split("$")
@@ -33,10 +29,6 @@ export class RLEParser{
     }
 
     parseToRLE(cells) {
-        return cells
-    }
-
-    parseToRLE2(cells) {
         let minY = cells.reduce((prev, curr) => prev[0] < curr[0] ? prev : curr)[0]
         let maxY = cells.reduce((prev, curr) => prev[0] > curr[0] ? prev : curr)[0]
         let minX = cells.reduce((prev, curr) => prev[1] < curr[1] ? prev : curr)[1]
@@ -51,35 +43,18 @@ export class RLEParser{
             for (let x = minX; x <= maxX; ++x) {
                 let alive = cells.some(cell => cell[0] === y && cell[1] === x);
                 if (alive && !isAlive) {
-                    if (cellsInRow > 1) {
-                        RLEString += cellsInRow.toString() + "b"
-                    } else if (cellsInRow == 1) {
-                        RLEString += "b"
-                    }
-                    cellsInRow = 1;
-                    isAlive = !isAlive
+                    ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "b"))
                     continue;
                 }
                 if (!alive && isAlive) {
-                    if (cellsInRow > 1) {
-                        RLEString += cellsInRow.toString() + "o"
-                    } else if (cellsInRow == 1) {
-                        RLEString += "o"
-                    }
-                    cellsInRow = 1;
-                    isAlive = !isAlive
+                    ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "o"))
                     continue;
                 }
                 cellsInRow++
             }
             if (isAlive) {
-                if (cellsInRow > 1) {
-                    RLEString += cellsInRow.toString() + "o"
-                } else if (cellsInRow == 1) {
-                    RLEString += "o"
-                }
+                ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "o"))
                 cellsInRow = 0;
-                isAlive = !isAlive
             }
             if (y == maxY) {
                 RLEString += "!";
@@ -90,5 +65,16 @@ export class RLEParser{
         }
 
         return RLEString
+    }
+
+    addToRLEString(RLE, cellsInRow, isAlive, char) {
+        if (cellsInRow > 1) {
+            RLE += cellsInRow.toString() + char
+        } else if (cellsInRow == 1) {
+            RLE += char
+        }
+        cellsInRow = 1;
+        isAlive = !isAlive
+        return {RLEString: RLE, cellsInRow, isAlive}
     }
 }

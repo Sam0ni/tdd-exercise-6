@@ -1,6 +1,6 @@
 import { describe, test } from "vitest";
 import { expect } from "chai";
-import { sum } from "../src/example.mjs";
+import { GameOfLife } from "../src/gameOfLife.mjs";
 
 class fakeIO{
     input;

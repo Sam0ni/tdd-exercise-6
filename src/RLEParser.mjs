@@ -72,8 +72,12 @@ export class RLEParser{
             }
             if (isAlive) {
                 ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "o"))
-                cellsInRow = 0;
+            } else {
+                if (y != maxY) {
+                    ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "b"))
+                }
             }
+            cellsInRow = 0;
             if (y == maxY) {
                 RLEString += "!";
             } else {

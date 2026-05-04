@@ -49,4 +49,13 @@ o3bob2o4bobo11b$10bo5bo7bo11b$11bo3bo20b$12b2o!`
     let parsedRLE = parser.parseToRLE(parsed)
     expect(parsedRLE).to.equal(blockPat)
   })
+
+  test("Parse pattern with more than 1 empty rows between live cells returns correct RLE string", () => {
+    parser = new RLEParser()
+    let blockCells = [[0,0],[4,0]]
+    let parsedRLE = parser.parseToRLE(blockCells)
+    let expectedRLE = `x = 1, y = 5
+o4$o!`
+    expect(parsedRLE).to.equal(expectedRLE)
+  })
 });

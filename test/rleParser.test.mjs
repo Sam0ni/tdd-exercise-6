@@ -23,4 +23,13 @@ describe("RLE Parser", () => {
     let parsedString = parser.parseToRLE(blockCells)
     expect(parsedString).to.equal(blockPat)
   })
+
+  test("Parse from RLE with dead cells returns correct live cells", () => {
+    let blockPat= `x = 3, y = 3
+bob$2bo$3o!`
+    let parsed = parser.parseFromRLE(blockPat)
+    let expectedOutput = [[0,1],[1,2],[2,0],[2,1],[2,2]]
+    console.log(parsed)
+    expect(parsed).to.deep.equal(expectedOutput);
+  })
 });

@@ -33,6 +33,6 @@ describe("Game Of Life", () => {
   test("Live cells with two or three live neighbours move on to next generation", () => {
     game.liveCells = [[0,0], [0,1], [1,0], [1,1]];
     game.tick();
-    expect(game.liveCells).to.deep.equal([0,0], [0,1], [1,0], [1,1]);
+    expect(game.liveCells).to.deep.equal([[0,0], [0,1], [1,0], [1,1]]);
   });
 });

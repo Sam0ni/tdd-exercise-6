@@ -4,6 +4,11 @@ function isCharNumber(c) {
 }
 
 export class RLEParser{
+    trailingDeadCells;
+
+    constructor(trailing = false) {
+        this.trailingDeadCells = trailing;
+    }
 
     parseFromRLE(RLE) {
         let aliveCells = [];
@@ -52,6 +57,7 @@ export class RLEParser{
         let minX = cells.reduce((prev, curr) => prev[1] < curr[1] ? prev : curr)[1]
         let maxX = cells.reduce((prev, curr) => prev[1] > curr[1] ? prev : curr)[1]
 
+        let deadRows = 0;
         let cellsInRow = 0;
         let isAlive = false;
 
@@ -73,7 +79,7 @@ export class RLEParser{
             if (isAlive) {
                 ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "o"))
             } else {
-                if (y != maxY) {
+                if (y != maxY && this.trailingDeadCells) {
                     ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "b"))
                 }
             }

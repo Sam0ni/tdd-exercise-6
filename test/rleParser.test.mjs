@@ -5,7 +5,7 @@ import { RLEParser } from "../src/RLEParser.mjs";
 describe("RLE Parser", () => {
   let parser;
   beforeEach(() => {
-    parser = new RLEParser()
+    parser = new RLEParser(true)
   })
 
   test("Parse from RLE returns correct live cells", () => {

@@ -21,7 +21,7 @@ class fakeIO{
 describe("e2e", () => {
   test("Block pattern returns the same", () => {
     let blockPat = `x = 2, y = 2
-    2o$2o!`
+2o$2o!`
 
     let io = new fakeIO(blockPat);
     let gameOfLife = new GameOfLife(io, "fakefilepath", 3);

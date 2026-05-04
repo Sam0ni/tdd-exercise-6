@@ -21,9 +21,12 @@ export class RLEParser{
                     for (let n = 0; n < cellsInRow; ++n) {
                         aliveCells.push([y,x+n])
                     }
+                } else {
+                    x += cellsInRow
                 }
                 cellsInRow = 1;
             }
+            x = 0;
         }
         return aliveCells;
     }

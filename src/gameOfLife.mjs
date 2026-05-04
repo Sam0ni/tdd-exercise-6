@@ -14,8 +14,8 @@ export class GameOfLife{
         this.parser = new RLEParser()
     }
 
-    runGenerations() {
-        let RLE = this.io.readRLE(this.filepath)
+    async runGenerations() {
+        let RLE = await this.io.readRLE(this.filepath)
         this.liveCells = this.parser.parseFromRLE(RLE)
 
         for (let gen = 0; gen < this.generations; ++gen) {
@@ -23,7 +23,7 @@ export class GameOfLife{
         }
 
         let outputRLE = this.parser.parseToRLE(this.liveCells)
-        this.io.outputRLE(outputRLE)
+        await this.io.outputRLE(outputRLE)
     }
 
     tick() {

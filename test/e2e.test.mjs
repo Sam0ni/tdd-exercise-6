@@ -9,7 +9,7 @@ class fakeIO{
         this.input = input;
     }
 
-    readRLE(filepath) {
+    async readRLE(filepath) {
         return this.input;
     }
 
@@ -19,18 +19,18 @@ class fakeIO{
 }
 
 describe("e2e", () => {
-  test("Block pattern returns the same", () => {
+  test("Block pattern returns the same", async () => {
     let blockPat = `x = 2, y = 2
 2o$2o!`
 
     let io = new fakeIO(blockPat);
     let gameOfLife = new GameOfLife(io, "fakefilepath", 3);
-    gameOfLife.runGenerations();
+    await gameOfLife.runGenerations();
 
     expect(io.output).to.equal(blockPat);
   });
 
-  test("Gosper Glider Gun returns correct pattern after 50 generations", () => {
+  test("Gosper Glider Gun returns correct pattern after 50 generations", async () => {
     let blockPat = `x = 36, y = 12, rule = B3/S23
 23bo$21bobo$12bo7bobo11b2o$11b2o6bo2bo11b2o$2o8b2o4b2o2bobo$2o7b3o4b2o
 3bobo$10b2o4b2o5bo$11b2o$12bo$24bo$25bo$23b3o!`
@@ -40,7 +40,7 @@ describe("e2e", () => {
 
     let io = new fakeIO(blockPat);
     let gameOfLife = new GameOfLife(io, "fakefilepath", 50);
-    gameOfLife.runGenerations();
+    await gameOfLife.runGenerations();
 
     expect(io.output).to.equal(expectedPat);
   })

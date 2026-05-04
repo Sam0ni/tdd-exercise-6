@@ -18,6 +18,7 @@
     "npm": ">=10"
   },
   "scripts": {
+    "start": "node src/main.mjs",
     "test": "vitest run",
     "autotest": "vitest watch",
     "format": "prettier --write ."

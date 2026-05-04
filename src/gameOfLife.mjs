@@ -29,7 +29,24 @@ export class GameOfLife{
             let aliveNeighbours = -1;
             for (let h = y-1; h <= y+1; ++h) {
                 for (let w = x-1; w <= x+1; ++w) {
-                    aliveNeighbours += this.liveCells.some(neighbour => neighbour[0] === h && neighbour[1] === w) ? 1 : 0;
+                    if (this.liveCells.some(neighbour => neighbour[0] === h && neighbour[1] === w)) {
+                        aliveNeighbours += 1;
+                    } else {
+                        if (newAliveCells.some(neighbour => neighbour[0] === h && neighbour[1] === w)) {
+                            continue
+                        }
+                        let deadAliveNeighbours = 0;
+                        for (let hy = h-1; hy <= h+1; ++hy) {
+                            for (let wx = w-1; wx <= w+1; ++wx) {
+                                if (this.liveCells.some(neighbour => neighbour[0] === hy && neighbour[1] === wx)) {
+                                    deadAliveNeighbours += 1;
+                                }
+                            }
+                        }
+                        if (deadAliveNeighbours == 3) {
+                            newAliveCells.push([h, w])
+                        }
+                    }
                 }
             }
             if (aliveNeighbours <= 1) {

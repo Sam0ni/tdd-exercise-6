@@ -41,4 +41,10 @@ describe("Game Of Life", () => {
     game.tick();
     expect(game.liveCells).to.not.deep.include([1,1]);
   });
+
+  test("Dead cells with three live neighbours become live cells", () => {
+    game.liveCells = [[0,0], [0,1], [1,0]];
+    game.tick();
+    expect(game.liveCells).to.deep.include([1,1]);
+  });
 });

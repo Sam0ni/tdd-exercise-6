@@ -47,4 +47,13 @@ describe("Game Of Life", () => {
     game.tick();
     expect(game.liveCells).to.deep.include([1,1]);
   });
+
+  test("The rules work with each other", () => {
+    game.liveCells = [[0,1], [1,2], [2,0], [2,1], [2,2]]
+    game.tick();
+    expect(game.liveCells.length).to.equal(5)
+    for (const expected of [[1,0], [1,2], [2,1], [2,2], [3,1]]) {
+        expect(game.liveCells).to.deep.include(expected)
+    }
+  })
 });

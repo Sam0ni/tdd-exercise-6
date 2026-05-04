@@ -8,22 +8,37 @@ export class RLEParser{
     parseFromRLE(RLE) {
         let aliveCells = [];
         let lines = RLE.split("\n")
-        lines = lines[lines.length-1].split("$")
+        let cellString = "";
+        for (const line of lines) {
+            if (line[0] != "#" && line[0] != "x") {
+                cellString += line
+            }
+        }
+        lines = cellString.split("$")
         let cellsInRow = 1;
         let x = 0;
         for (let y = 0; y < lines.length; ++y) {
             for (let i = 0; i < lines[y].length; ++i) {
                 if (isCharNumber(lines[y][i])) {
-                    cellsInRow = parseInt(lines[y][i])
+                    let numString = lines[y][i]
+                    for (let j = i + 1; j < lines[y].length; ++j) {
+                        if (isCharNumber(lines[y][j])) {
+                            numString += lines[y][j];
+                            i++
+                        }
+                        else {
+                            break
+                        }
+                    }
+                    cellsInRow = parseInt(numString)
                     continue
                 }
                 if (lines[y][i] == 'o') {
                     for (let n = 0; n < cellsInRow; ++n) {
                         aliveCells.push([y,x+n])
                     }
-                } else {
-                    x += cellsInRow
                 }
+                x += cellsInRow
                 cellsInRow = 1;
             }
             x = 0;

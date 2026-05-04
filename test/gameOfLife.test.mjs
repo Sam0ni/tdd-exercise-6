@@ -35,4 +35,10 @@ describe("Game Of Life", () => {
     game.tick();
     expect(game.liveCells).to.deep.equal([[0,0], [0,1], [1,0], [1,1]]);
   });
+
+  test("Live cells with more than three live neighbours die", () => {
+    game.liveCells = [[0,0], [0,1], [1,0], [1,1], [1,2]];
+    game.tick();
+    expect(game.liveCells).to.not.deep.include([1,1]);
+  });
 });

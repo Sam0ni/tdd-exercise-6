@@ -45,7 +45,6 @@ o3bob2o4bobo11b$10bo5bo7bo11b$11bo3bo20b$12b2o!`
   test("Parse from RLE to string to RLE gives the same input as output", () => {
     let blockPat= `x = 36, y = 9
 24bo11b$22bobo11b$12b2o6b2o12b2o$11bo3bo4b2o12b2o$2o8bo5bo3b2o14b$2o8bo3bob2o4bobo11b$10bo5bo7bo11b$11bo3bo20b$12b2o!`
-
     let parsed = parser.parseFromRLE(blockPat)
     let parsedRLE = parser.parseToRLE(parsed)
     expect(parsedRLE).to.equal(blockPat)

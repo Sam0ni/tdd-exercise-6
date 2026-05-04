@@ -64,19 +64,35 @@ export class RLEParser{
         let RLEString = `x = ${maxX-minX+1}, y = ${maxY-minY+1}\n`;
 
         for (let y = minY; y <= maxY; ++y) {
+            let deadRow = true;
             for (let x = minX; x <= maxX; ++x) {
                 let alive = cells.some(cell => cell[0] === y && cell[1] === x);
                 if (alive && !isAlive) {
+                    if (deadRow) {
+                        ({RLEString} = this.addToRLEString(RLEString, deadRows, isAlive, "$"))
+                        deadRows = 0;
+                        deadRow = false;
+                    }
                     ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "b"))
                     continue;
                 }
                 if (!alive && isAlive) {
+                    if (deadRow) {
+                        ({RLEString} = this.addToRLEString(RLEString, deadRows, isAlive, "$"))
+                        deadRows = 0;
+                        deadRow = false;
+                    }
                     ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "o"))
                     continue;
                 }
                 cellsInRow++
             }
             if (isAlive) {
+                if (deadRow) {
+                    ({RLEString, deadRows} = this.addToRLEString(RLEString, deadRows, isAlive, "$"))
+                    deadRows = 0;
+                    deadRow = false;
+                }
                 ({RLEString, cellsInRow, isAlive} = this.addToRLEString(RLEString, cellsInRow, isAlive, "o"))
             } else {
                 if (y != maxY && this.trailingDeadCells) {
@@ -87,7 +103,7 @@ export class RLEParser{
             if (y == maxY) {
                 RLEString += "!";
             } else {
-                RLEString += "$";
+                deadRows += 1;
             }
 
         }
